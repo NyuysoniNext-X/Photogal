@@ -1,0 +1,51 @@
+<div class="home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tag">Photography by</p>
+      <h1 class="hero-name">o<span class="accent">N</span>yx</h1>
+      <p class="hero-tagline">I see the world differently.<br>Here's proof.</p>
+      <div class="hero-actions">
+        <a routerLink="/gallery" class="btn-primary">View Gallery</a>
+        <a routerLink="/about" class="btn-outline">About Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section class="featured">
+    <div class="section-header">
+      <h2>Featured <span class="accent">Shots</span></h2>
+      <a routerLink="/gallery" class="view-all">View all →</a>
+    </div>
+
+    @if (loading) {
+      <div class="loading">
+        <span>Loading...</span>
+      </div>
+    }
+
+    <div class="featured-grid">
+      @for (photo of featured; track photo._id) {
+        <div class="featured-card" [routerLink]="['/gallery', photo.category]">
+          <img [src]="photo.imageUrl" [alt]="photo.title" />
+          <div class="card-overlay">
+            <p class="card-title">{{ photo.title }}</p>
+            <p class="card-category">{{ photo.category }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Nav -->
+  <nav class="home-nav">
+    <span class="nav-logo"><span class="accent">Photo</span>gal</span>
+    <div class="nav-links">
+      <a routerLink="/gallery">Gallery</a>
+      <a routerLink="/about">About</a>
+    </div>
+  </nav>
+</div>

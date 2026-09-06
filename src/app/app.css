@@ -1,0 +1,14 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.with-sidebar {
+  margin-left: 260px;
+}

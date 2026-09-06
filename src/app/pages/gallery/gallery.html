@@ -1,0 +1,74 @@
+<div class="gallery-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1>
+      @if (activeCategory === 'all') {
+        All <span class="accent">Photos</span>
+      } @else {
+        <span class="accent">{{ activeCategory | titlecase }}</span>
+      }
+    </h1>
+    <p class="photo-count">{{ photos.length }} photos</p>
+  </div>
+
+  <!-- Category filters -->
+  <div class="filters">
+    @for (cat of categories; track cat.value) {
+      <button
+        class="filter-btn"
+        [class.active]="activeCategory === cat.value"
+        (click)="filterByCategory(cat.value)">
+        {{ cat.label }}
+      </button>
+    }
+  </div>
+
+  <!-- Loading -->
+  @if (loading) {
+    <div class="loading">
+      <span>Loading photos...</span>
+    </div>
+  }
+
+  <!-- Grid -->
+  @if (!loading) {
+    <div class="photo-grid">
+      @for (photo of photos; track photo._id) {
+        <div class="photo-card" (click)="openPhoto(photo)">
+          <img [src]="photo.imageUrl" [alt]="photo.title" loading="lazy" />
+          <div class="photo-overlay">
+            <p class="photo-title">{{ photo.title }}</p>
+            @if (photo.caption) {
+              <p class="photo-caption">{{ photo.caption }}</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (photos.length === 0) {
+      <div class="empty">
+        <p>No photos in this category yet.</p>
+      </div>
+    }
+  }
+
+  <!-- Lightbox -->
+  @if (selectedPhoto) {
+    <div class="lightbox" (click)="closePhoto()">
+      <div class="lightbox-content" (click)="$event.stopPropagation()">
+        <button class="lightbox-close" (click)="closePhoto()">✕</button>
+        <img [src]="selectedPhoto.imageUrl" [alt]="selectedPhoto.title" />
+        <div class="lightbox-info">
+          <h3>{{ selectedPhoto.title }}</h3>
+          @if (selectedPhoto.caption) {
+            <p>{{ selectedPhoto.caption }}</p>
+          }
+          <span class="lightbox-category">{{ selectedPhoto.category }}</span>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>
