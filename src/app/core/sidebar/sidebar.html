@@ -1,4 +1,4 @@
-<aside class="sidebar">
+<aside class="sidebar" [class.mobile]="mobile">
   <div class="logo">
     <span class="logo-text"><span class="accent">Photo</span>gal</span>
     <span class="logo-sub">Photography</span>
@@ -8,12 +8,13 @@
     @for (link of mainLinks; track link.path) {
       <a [routerLink]="link.path"
          routerLinkActive="active"
-         [routerLinkActiveOptions]="{exact: link.exact}">
+         [routerLinkActiveOptions]="{exact: link.exact}"
+         (click)="onLinkClick()">
         <ng-icon [name]="link.icon" size="18"></ng-icon>
         <span>{{ link.label }}</span>
       </a>
     }
-  <br>
+    <br>
     <div class="divider">
       <span>Categories</span>
     </div>
@@ -21,7 +22,8 @@
     @for (cat of categories; track cat.path) {
       <a [routerLink]="cat.path"
          routerLinkActive="active"
-         [routerLinkActiveOptions]="{exact: true}">
+         [routerLinkActiveOptions]="{exact: true}"
+         (click)="onLinkClick()">
         <ng-icon [name]="cat.icon" size="18"></ng-icon>
         <span>{{ cat.label }}</span>
       </a>

@@ -1,6 +1,6 @@
 export const photo = {
   name: 'photo',
-  title: 'Photo',
+  title: 'Photo / Video',
   type: 'document',
   fields: [
     {
@@ -11,10 +11,19 @@ export const photo = {
     },
     {
       name: 'image',
-      title: 'Image',
+      title: 'Cover Image',
       type: 'image',
       options: { hotspot: true },
-      validation: (Rule: any) => Rule.required()
+      description: 'Used as poster for videos and thumbnail in the grid.'
+    },
+    {
+      name: 'video',
+      title: 'Video File',
+      type: 'file',
+      options: {
+        accept: ['video/mp4', 'video/webm', 'video/ogg', 'video/quicktime']
+      },
+      description: 'Optional video. If provided, the gallery will play it instead of the image.'
     },
     {
       name: 'caption',
@@ -51,4 +60,4 @@ export const photo = {
       type: 'date'
     }
   ]
-}
+};

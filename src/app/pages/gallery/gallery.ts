@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, HostListener } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { PhotoService } from '../../shared/services/photo.service';
@@ -74,6 +74,28 @@ export class Gallery implements OnInit {
       this.router.navigate(['/gallery']);
     } else {
       this.router.navigate(['/gallery', category]);
+    }
+  }
+
+  @HostListener('document:keydown.escape', [])
+  onEscape() {
+    this.closePhoto();
+  }
+
+  skeletonCount() {
+    return Array(9).fill(0);
+  }
+
+  isVideo(photo: Photo): boolean {
+    return !!photo.videoUrl;
+  }
+
+  onVideoHover(event: MouseEvent, play: boolean) {
+    const video = event.target as HTMLVideoElement;
+    if (play) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
     }
   }
 }

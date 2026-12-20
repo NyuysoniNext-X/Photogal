@@ -4,12 +4,12 @@
   <div class="page-header">
     <h1>
       @if (activeCategory === 'all') {
-        All <span class="accent">Photos</span>
+        All <span class="accent">Media</span>
       } @else {
         <span class="accent">{{ activeCategory | titlecase }}</span>
       }
     </h1>
-    <p class="photo-count">{{ photos.length }} photos</p>
+    <p class="photo-count">{{ photos.length }} items</p>
   </div>
 
   <!-- Category filters -->
@@ -24,10 +24,12 @@
     }
   </div>
 
-  <!-- Loading -->
+  <!-- Loading skeletons -->
   @if (loading) {
-    <div class="loading">
-      <span>Loading photos...</span>
+    <div class="skeleton-grid">
+      @for (i of skeletonCount(); track i) {
+        <div class="skeleton-card"></div>
+      }
     </div>
   }
 
@@ -36,7 +38,24 @@
     <div class="photo-grid">
       @for (photo of photos; track photo._id) {
         <div class="photo-card" (click)="openPhoto(photo)">
-          <img [src]="photo.imageUrl" [alt]="photo.title" loading="lazy" />
+          @if (isVideo(photo)) {
+            <video
+              class="media-video"
+              [poster]="photo.imageUrl || ''"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              (mouseenter)="onVideoHover($event, true)"
+              (mouseleave)="onVideoHover($event, false)">
+              <source [src]="photo.videoUrl" type="video/mp4" />
+            </video>
+            <div class="video-badge">Video</div>
+          } @else if (photo.imageUrl) {
+            <img class="media-img" [src]="photo.imageUrl" [alt]="photo.title" loading="lazy" />
+          } @else {
+            <div class="media-placeholder">No media</div>
+          }
           <div class="photo-overlay">
             <p class="photo-title">{{ photo.title }}</p>
             @if (photo.caption) {
@@ -49,7 +68,7 @@
 
     @if (photos.length === 0) {
       <div class="empty">
-        <p>No photos in this category yet.</p>
+        <p>No media in this category yet.</p>
       </div>
     }
   }
@@ -59,7 +78,22 @@
     <div class="lightbox" (click)="closePhoto()">
       <div class="lightbox-content" (click)="$event.stopPropagation()">
         <button class="lightbox-close" (click)="closePhoto()">✕</button>
-        <img [src]="selectedPhoto.imageUrl" [alt]="selectedPhoto.title" />
+        @if (isVideo(selectedPhoto)) {
+          <div class="lightbox-video">
+            <video
+              class="lightbox-video-el"
+              [poster]="selectedPhoto.imageUrl || ''"
+              controls
+              autoplay
+              muted
+              playsinline>
+              <source [src]="selectedPhoto.videoUrl" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        } @else if (selectedPhoto.imageUrl) {
+          <img class="lightbox-img" [src]="selectedPhoto.imageUrl" [alt]="selectedPhoto.title" />
+        }
         <div class="lightbox-info">
           <h3>{{ selectedPhoto.title }}</h3>
           @if (selectedPhoto.caption) {

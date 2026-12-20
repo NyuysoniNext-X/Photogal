@@ -5,15 +5,43 @@
 }
 
 :root {
+  /* Depth layering — rich darks instead of flat black */
   --bg-primary: #0a0a0a;
   --bg-secondary: #111111;
   --bg-card: #161616;
+  --bg-surface: #1a1a1a;
+  --bg-hover: #1f1f1f;
+
+  /* Accent system — gold with glow and depth */
   --accent: #c8a96e;
+  --accent-glow: rgba(200, 169, 110, 0.15);
   --accent-dim: #8a6f3e;
+  --accent-hover: #d9b98a;
+
+  /* Text hierarchy with better contrast */
   --text-primary: #f0ede8;
+  --text-secondary: #c7c2bb;
   --text-muted: #6b6560;
+  --text-inverse: #0a0a0a;
+
+  /* Borders & dividers */
   --border: #1f1f1f;
+  --border-hover: #3a3a3a;
+  --border-accent: rgba(200, 169, 110, 0.25);
+
+  /* Shadows & elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-accent: 0 0 20px rgba(200, 169, 110, 0.12);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
   --nav-height: 70px;
+  --radius: 4px;
 }
 
 body {
@@ -21,9 +49,65 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
+  line-height: 1.6;
 }
 
 a {
   text-decoration: none;
   color: inherit;
+}
+
+/* Page fade-in */
+html {
+  animation: pageFade 0.4s ease both;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Focus states for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+/* Section spacing */
+section {
+  position: relative;
+}
+
+/* Utility: subtle glow on interactive elements */
+.glow-accent {
+  box-shadow: var(--shadow-accent);
+}
+
+/* Surface card base — reusable elevation */
+.surface-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+.surface-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md);
 }

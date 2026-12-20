@@ -4,7 +4,7 @@ import { sanityClient} from '../../core/sanity.client';
 @Injectable({ providedIn: 'root' })
 export class PhotoService {
 
-  // Get all photos
+  // Get all photos/videos
   getPhotos() {
     return sanityClient.fetch(`
       *[_type == "photo"] | order(_createdAt desc) {
@@ -14,12 +14,13 @@ export class PhotoService {
         category,
         featured,
         dateTaken,
-        "imageUrl": image.asset->url
+        "imageUrl": image.asset->url,
+        "videoUrl": video.asset->url
       }
     `);
   }
 
-  // Get photos by category
+  // Get media by category
   getByCategory(category: string) {
     return sanityClient.fetch(`
       *[_type == "photo" && category == $category] | order(_createdAt desc) {
@@ -29,12 +30,13 @@ export class PhotoService {
         category,
         featured,
         dateTaken,
-        "imageUrl": image.asset->url
+        "imageUrl": image.asset->url,
+        "videoUrl": video.asset->url
       }
     `, { category });
   }
 
-  // Get featured photos for homepage
+  // Get featured media for homepage
   getFeatured() {
     return sanityClient.fetch(`
       *[_type == "photo" && featured == true] | order(_createdAt desc) {
@@ -42,7 +44,10 @@ export class PhotoService {
         title,
         caption,
         category,
-        "imageUrl": image.asset->url
+        featured,
+        dateTaken,
+        "imageUrl": image.asset->url,
+        "videoUrl": video.asset->url
       }
     `);
   }

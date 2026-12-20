@@ -22,15 +22,34 @@
     </div>
 
     @if (loading) {
-      <div class="loading">
-        <span>Loading...</span>
+      <div class="skeleton-grid">
+        @for (i of skeletonCount(); track i) {
+          <div class="skeleton-card"></div>
+        }
       </div>
     }
 
     <div class="featured-grid">
       @for (photo of featured; track photo._id) {
         <div class="featured-card" [routerLink]="['/gallery', photo.category]">
-          <img [src]="photo.imageUrl" [alt]="photo.title" />
+          @if (isVideo(photo)) {
+            <video
+              class="media-video"
+              [poster]="photo.imageUrl || ''"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              (mouseenter)="onVideoHover($event, true)"
+              (mouseleave)="onVideoHover($event, false)">
+              <source [src]="photo.videoUrl" type="video/mp4" />
+            </video>
+            <div class="video-badge">Video</div>
+          } @else if (photo.imageUrl) {
+            <img class="media-img" [src]="photo.imageUrl" [alt]="photo.title" />
+          } @else {
+            <div class="media-placeholder">No media</div>
+          }
           <div class="card-overlay">
             <p class="card-title">{{ photo.title }}</p>
             <p class="card-category">{{ photo.category }}</p>

@@ -31,4 +31,21 @@ export class Home implements OnInit {
       this.cdr.detectChanges();
     });
   }
+
+  skeletonCount() {
+    return Array(3).fill(0);
+  }
+
+  isVideo(photo: Photo): boolean {
+    return !!photo.videoUrl;
+  }
+
+  onVideoHover(event: MouseEvent, play: boolean) {
+    const video = event.target as HTMLVideoElement;
+    if (play) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
 }

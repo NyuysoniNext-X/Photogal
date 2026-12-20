@@ -1,9 +1,24 @@
 <div class="app-shell">
-  @if (showSidebar()) {
+  @if (isMobile()) {
+    <button class="mobile-menu-toggle" [class.active]="mobileMenuOpen()" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  }
+
+  @if (showSidebar() && !isMobile()) {
     <app-sidebar/>
   }
-  <div class="main-content" [class.with-sidebar]="showSidebar()">
+
+  @if (mobileMenuOpen() && isMobile()) {
+    <div class="mobile-backdrop" (click)="toggleMobileMenu()"></div>
+    <app-sidebar class="mobile-sidebar" [mobile]="true" (close)="toggleMobileMenu()"/>
+  }
+
+  <div class="main-content" [class.with-sidebar]="showSidebar() && !isMobile()" [class.mobile-menu-open]="mobileMenuOpen()">
     <router-outlet/>
   </div>
+  <app-back-to-top/>
 </div>
 

@@ -5,5 +5,6 @@ export interface Photo {
   category: 'nature' | 'farm' | 'portraits' | 'street' | 'architecture' | 'abstract';
   featured: boolean;
   dateTaken?: string;
-  imageUrl: string;
+  imageUrl?: string;
+  videoUrl?: string;
 }
